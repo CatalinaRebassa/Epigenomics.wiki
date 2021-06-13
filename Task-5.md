@@ -87,6 +87,10 @@ while read filename; do bigBedToBed data/bigBed.files/"$filename".bigBed data/be
 cut -f1 analyses/bigBed.peaks.H3K27ac.txt |\
 while read filename; do bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".H3K27ac.bed done
 ```
+### Run an intersection analysis using BEDTools:
 
+```
+bedtools intersect -a ../ATAC-seq/analyses/genes.with.peaks.sigmoid_colon.ATAC_outside.txt -b data/bed.files/ENCFF724ZOF.bed data/bed.files/ENCFF872UHN.bed -u |\
+sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt
 
-
+```
