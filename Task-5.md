@@ -148,10 +148,13 @@ python ../bin/get.distance.py -h
 
 This script takes as input two distinct arguments: 1) `--input `corresponds to the file `gene.starts.tsv` (i.e. the file you generated in Task #4); 2) `--start `corresponds to the 5' coordinate of a regulatory element. Complete the python script so that for a given coordinate `--start` the script returns the closest gene, the start of the gene and the distance of the regulatory element.
 
+To make sure your script is working fine, run the following command:
+```
+python ../bin/get.distance.py --input gene.starts.tsv --start 980000
+```
+You should be getting this result:
 
-
-
-
+`ENSG00000187642.9	982093 2093`
 
 
 
