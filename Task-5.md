@@ -110,5 +110,48 @@ wc -l analyses/peaks.analyses/genes.peaks.overlap.stomach.txt ## Result: 18028 p
 
 ## Task 3: Focus on regulatory elements that are located on chromosome 1 and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.
 
+#### For Simoid Colon:
+```
+grep -F “chr1” analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt |\
+awk 'BEGIN{FS=OFS="\t"} {print $4,$2}’ > analyses/peaks.analyses/regulatory.elements.starts.sigmoid_colon.tsv
+
+wc -l regulatory.elements.starts.sigmoid_colon.tsv ## Result: 10734 peaks
+```
+
+#### For Stomach:
+```
+grep -F “chr1” analyses/peaks.analyses/genes.peaks.overlap.stomach.txt |\
+awk 'BEGIN{FS=OFS="\t"} {print $4,$2}’ > analyses/ peaks.analyses/regulatory.elements.starts.stomach.tsv
+
+wc -l regulatory.elements.starts.stomach.tsv ## Result: 8602 peaks
+```
+
+## Task 4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that you generated here, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column (REMEMBER: for genes located on the minus strand, the start coordinate will be at the 3'). Use the command below as a starting point:
+
+```
+awk 'BEGIN{FS=OFS="\t"} $1==”chr1” {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ChIP-seq/annotation/gencode.v24.protein.coding.gene.body.bed > analyses/gene.starts.tsv
+
+wc -l analyses/gene.starts.tsv ## Result: 2047
+```
+
+## Task 5: Download or copy this python script inside the epigenomics_uvic/bin folder:
+
+```
+mv get.distance.py /home/me/epigenomics_uvic/bin/
+cd /home/me/epigenomics_uvic/bin/
+```
+### Have a look at the help page of this script to understand how it works.
+
+```
+python ../bin/get.distance.py -h
+```
+
+This script takes as input two distinct arguments: 1) `--input `corresponds to the file `gene.starts.tsv` (i.e. the file you generated in Task #4); 2) `--start `corresponds to the 5' coordinate of a regulatory element. Complete the python script so that for a given coordinate `--start` the script returns the closest gene, the start of the gene and the distance of the regulatory element.
+
+
+
+
+
+
 
 
