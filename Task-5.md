@@ -89,8 +89,26 @@ while read filename; do bigBedToBed data/bigBed.files/"$filename".bigBed data/be
 ```
 ### Run an intersection analysis using BEDTools:
 
+#### For Simoid Colon:
 ```
-bedtools intersect -a ../ATAC-seq/analyses/genes.with.peaks.sigmoid_colon.ATAC_outside.txt -b data/bed.files/ENCFF724ZOF.bed data/bed.files/ENCFF872UHN.bed -u |\
+bedtools intersect -a ../ATAC-seq/analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.outside.txt -b data/bed.files/ENCFF724ZOF.bed data/bed.files/ENCFF872UHN.bed -u |\
 sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt
+```
+```
+wc -l analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt ## Result: 23130 peaks
+```
+
+#### For Stomach:
 
 ```
+bedtools intersect -a ../ATAC-seq/analyses/peaks.analysis/genes.with.peaks.stomach.outside.txt -b data/bed.files/ENCFF844XRN.bed data/bed.files/ENCFF977LBD.bed -u |\
+sort -u > analyses/peaks.analyses/genes.peaks.overlap.stomach.txt
+```
+```
+wc -l analyses/peaks.analyses/genes.peaks.overlap.stomach.txt ## Result: 18028 peaks
+```
+
+## Task 3: Focus on regulatory elements that are located on chromosome 1 and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region (i.e. the name of the original ATAC-seq peak) and the start (5') coordinate of the region.
+
+
+
