@@ -73,6 +73,7 @@ awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" ";
 head data/bigBed.files/md5sum.H3K27ac.txt
 ```
 ### Convert bigBed files to bed files.
+To do this we use the `bigBedToBed` command:
 
 #### For H3K4me1:
 
