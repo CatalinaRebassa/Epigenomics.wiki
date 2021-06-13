@@ -168,5 +168,37 @@ With this comamand we obtain two files : `regulatoryElements.genes.distances.sto
 
 ## Task 7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv.
 
+### Open R:
+```
+R
+```
+### Load data in R environment:
+
+```
+sigmoid_colon.Distances <- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.sigmoid_colon.tsv", sep="\t")
+
+stomach.Distances <- read.table(""analyses/peaks.analyses/regulatoryElements.genes.distances.stomach.tsv", sep="\t")
+```
+
+### Compute the mean and the median for each tissue: 
+
+#### For Simoid Colon:
+```
+mean <- mean(sigmoid_colon.Distances[,2])
+mean ## Result: 155141.2
+
+median <- median(sigmoid_colon.Distances[,2])
+median ## Result: 51573
+```
+
+#### For Stomach:
+```
+mean <- mean(stomach.Distances[,2])
+mean ## Result: 142698.2
+
+median <- median(stomach.Distances[,2])
+median ## Result: 47592
+```
+
 
 
