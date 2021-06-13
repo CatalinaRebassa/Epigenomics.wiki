@@ -48,3 +48,44 @@ sort -k2,2 -u > analyses/bigBed.peaks.H3K27ac.txt
 cut -f1 analyses/bigBed.peaks.H3K27ac.txt |\
 while read filename; do wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed" done
 ```
+### Check the integrity of the downloaded files.
+
+#### For H3K4me1:
+
+```
+for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.peaks.H3K4me1.txt) metadata.tsv |\
+cut -f1,45 > data/"$file_type".files/md5sum.H3K4me1.txt |\ 
+cat data/"$file_type".files/md5sum.H3K4me1.txt |\
+while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" |\
+awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' done > tmp mv tmp data/"$file_type".files/md5sum.H3K4me1.txt awk '$2!=$3' data/"$file_type".files/md5sum.H3K4me1.txt done
+
+head data/bigBed.files/md5sum.H3K4me1.txt
+```
+#### For H3K27ac: 
+
+```
+for file_type in bigBed; do ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.peaks.H3K27ac.txt) metadata.tsv |\
+cut -f1,45 > data/"$file_type".files/md5sum.H3K27ac.txt |\ 
+cat data/"$file_type".files/md5sum.H3K27ac.txt |\
+while read filename original_md5sum; do md5sum data/"$file_type".files/"$filename"."$file_type" |\
+awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' done > tmp mv tmp data/"$file_type".files/md5sum.H3K27ac.txt awk '$2!=$3' data/"$file_type".files/md5sum.H3K27ac.txt done
+
+head data/bigBed.files/md5sum.H3K27ac.txt
+```
+### Convert bigBed files to bed files.
+
+#### For H3K4me1:
+
+```
+cut -f1 analyses/bigBed.peaks.H3K4me1.txt |\
+while read filename; do bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".H3K4me1.bed done
+```
+#### For H3K27ac:
+
+```
+cut -f1 analyses/bigBed.peaks.H3K27ac.txt |\
+while read filename; do bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".H3K27ac.bed done
+```
+
+
+
