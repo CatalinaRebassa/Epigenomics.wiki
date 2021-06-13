@@ -159,4 +159,14 @@ You should be getting this result:
 
 ## Task 6. For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point:
 
+```
+for tissue in stomach sigmoid_colon; do cat analyses/peaks.analyses/regulatory.elements.starts.$tissue.tsv |\
+while read element start; do python ../bin/get.distance.py --input analyses/gene.starts.tsv --start $start done > analyses/peaks.analyses/regulatoryElements.genes.distances.$tissue.tsv done
+```
+
+With this comamand we obtain two files : `regulatoryElements.genes.distances.stomach.tsv` and `regulatoryElements.genes.distances.sigmoid_colon.tsv`
+
+## Task 7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv.
+
+
 
